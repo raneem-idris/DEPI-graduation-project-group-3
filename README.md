@@ -7,7 +7,7 @@
 
 ## 📌 Project Overview
 
-An end-to-end Unsupervised Machine Learning, MLOps & Generative AI CRM system that segments **4,338 e-commerce customers** (from **541,909** raw transactions in the UCI Online Retail dataset) into **2 optimal Macro clusters ($K=2$)** refined via **Hierarchical Sub-Clustering ($2 \times 2 = 4$ actionable Business Personas)**. Built with **RFM + Product Diversity** features, **K-Means**, **DBSCAN**, **PCA (95.62% 3D variance)**, **MLflow**, **Microsoft Azure Machine Learning**, **Google Gemini AI**, and a bilingual **Streamlit Web Application**.
+An end-to-end Unsupervised Machine Learning, MLOps & Generative AI CRM system that segments **4,338 e-commerce customers** (from **541,909** raw transactions in the [UCI Online Retail Dataset on Kaggle](https://www.kaggle.com/datasets/carrie1/ecommerce-data)) into **2 optimal Macro clusters ($K=2$)** refined via **Hierarchical Sub-Clustering ($2 \times 2 = 4$ actionable Business Personas)**. Built with **RFM + Product Diversity** features, **K-Means**, **DBSCAN**, **PCA (95.62% 3D variance)**, **MLflow**, **Microsoft Azure Machine Learning**, **Google Gemini AI**, and a bilingual **Streamlit Web Application**.
 
 ### 🔗 Live Deployments
 - **Streamlit Community Cloud:** [customer-segmentation-app-project.streamlit.app](https://customer-segmentation-app-project.streamlit.app/)
@@ -60,22 +60,17 @@ An end-to-end Unsupervised Machine Learning, MLOps & Generative AI CRM system th
 ## 📁 Repository Structure
 
 ```text
-├── 01_data_preprocessing.ipynb                                 # Data cleaning & EDA
-├── 02-feature-engineering.ipynb                                # RFM + Diversity, log1p & StandardScaler
-├── 03_customer_segmentation.ipynb                              # K-Means (K=2..10), DBSCAN & MLflow (87 runs)
-├── 04_behavioral_profiling_v2_4segments.ipynb                  # Macro K=2 + Level-2 Hierarchical 4 Personas
-├── 05_visualization.ipynb                                      # PCA 2D/3D, Scree, Radar & Snake plots
-├── Customer_Segmentation_Master_Pipeline_v2_4Segments.ipynb    # Unified End-to-End Pipeline (Stages 1–6)
-├── Web_App_Deploy/                                             # Clean standalone folder ready for App deployment
-│   ├── app.py                                                  # Bilingual (EN/AR RTL) Cosmic Dark Streamlit CRM
-│   ├── requirements.txt                                        # Lowercase dependencies for Cloud/Docker
-│   ├── Dockerfile & Procfile                                   # Container & Azure App Service entrypoints
-│   ├── *.pkl & *.csv                                           # Level-1, Level-2 subclusters, scaler, PCA & profiles
-│   └── .streamlit/config.toml & secrets.toml.example           # Dark UI theme & secret key template
-├── figures_v2/                                                 # Updated 4-persona Pareto, PCA & Snake visuals
-├── Customer_Segmentation_Presentation_v2.pptx                  # Updated Capstone Presentation (13 slides)
-├── DEPI_Project_Infographic_v2.png                             # Updated 16:9 Project Roadmap Infographic
-└── README_v2.md                                                # Project documentation
+├── notebooks/
+│   ├── 01_data_preprocessing.ipynb                  # Data cleaning & EDA
+│   ├── 02-feature-engineering.ipynb                 # RFM + Diversity, log1p & StandardScaler
+│   ├── 03_customer_segmentation.ipynb               # K-Means (K=2..10), DBSCAN & MLflow (87 runs)
+│   ├── 04_behavioral_profiling.ipynb                # Macro K=2 + Level-2 Hierarchical 4 Personas
+│   ├── 05_visualization.ipynb                       # PCA 2D/3D, Scree, Radar & Snake plots
+│   └── Customer_Segmentation_Master_Pipeline.ipynb  # Unified End-to-End Pipeline (Stages 1–6)
+├── Customer_Segmentation_Master_Pipeline.ipynb      # Root copy of the Unified Pipeline
+├── Customer_Segmentation_Presentation.pptx          # Final Capstone Presentation (13 slides)
+├── DEPI_Project_Infographic.png                     # Project Roadmap Infographic (16:9)
+└── README.md                                        # Project documentation
 ```
 
 ---
@@ -86,11 +81,14 @@ An end-to-end Unsupervised Machine Learning, MLOps & Generative AI CRM system th
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn mlflow joblib
 ```
-Run `Customer_Segmentation_Master_Pipeline_v2_4Segments.ipynb` sequentially (`data.csv` required) or inspect MLflow runs via `mlflow ui`.
+1. Download the dataset (`data.csv`) from Kaggle: [UCI Online Retail Dataset](https://www.kaggle.com/datasets/carrie1/ecommerce-data) *(kept out of GitHub due to file size limits)*.
+2. Place `data.csv` in the project root, then run `Customer_Segmentation_Master_Pipeline.ipynb` sequentially (or run `notebooks/01` through `05` in order). Inspect MLflow runs via `mlflow ui`.
 
 ### 2. Run the Interactive Streamlit Web App
+The production web dashboard is hosted in its dedicated repository: [github.com/mernaabass/customer-segmentation-app](https://github.com/mernaabass/customer-segmentation-app)
 ```bash
-cd Web_App_Deploy
+git clone https://github.com/mernaabass/customer-segmentation-app.git
+cd customer-segmentation-app
 pip install -r requirements.txt
 streamlit run app.py
 ```
@@ -104,4 +102,4 @@ streamlit run app.py
 | :--- | :--- |
 | **Mariam Mohammed Reda Ashour** | **Data Preprocessing & Exploratory Analysis:** Missing `CustomerID` cleanup, filtering cancelled/negative transactions (`392,692` clean rows), and time/product/country EDA (`01_data_preprocessing.ipynb`). |
 | **Raneem Mohammed Idris** | **Machine Learning & MLflow Tracking:** K-Means (`K=2..10`) evaluation, DBSCAN (`k-distance` tuning & noise detection), model comparison, and `87` MLflow runs (`03_customer_segmentation.ipynb`, `mlruns/`). |
-| **Merna Khaled Mohammed Abass** | **Feature Engineering, Hierarchical Profiling, Cloud MLOps & AI Web App:** RFM + Diversity features, `log1p` & `StandardScaler` (`02`), `2×2` Hierarchical 4-Persona sub-clustering (`04_v2`), 2D/3D PCA (`95.62%` variance), Unified Master Pipeline, Azure ML Jobs & Model Registry, and the Bilingual Gemini AI Streamlit CRM (`Web_App_Deploy/app.py`, Streamlit Cloud & Azure App Service). |
+| **Merna Khaled Mohammed Abass** | **Feature Engineering, Hierarchical Profiling, Cloud MLOps & AI Web App:** RFM + Diversity features, `log1p` & `StandardScaler` (`02`), `2×2` Hierarchical 4-Persona sub-clustering (`04_behavioral_profiling.ipynb`), 2D/3D PCA (`95.62%` variance), Unified Master Pipeline, Azure ML Jobs & Model Registry, and the Bilingual Gemini AI Streamlit CRM (`customer-segmentation-app`, Streamlit Cloud & Azure App Service). |
